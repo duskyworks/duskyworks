@@ -4,6 +4,7 @@
 # ///
 """Regenerate the README GIFs and SVGs from the local refs/ directory."""
 
+from argparse import ArgumentParser
 from html import escape
 from io import BytesIO
 from pathlib import Path
@@ -23,15 +24,21 @@ ASSETS = ROOT / "assets"
 LIMIT = 1_500_000
 WIDTH = 1000
 CARD_WIDTH = 492
-THIRD_WIDTH = 324
+CARD_HEIGHT = 76
+CARD_PAD = 20
+ICON_SIZE = 24
+ICON_GAP = 16
 HEADER = 14
-LABEL = 11
+STATUS_SIZE = 10
 
 BG = "#13111c"
 PANEL = "#1b1826"
 BORDER = "#342e47"
 AMBER = "#d99b52"
 TEXT = "#e4dfd5"
+MUTED = "#8f88a6"
+HAIRLINE = "#262038"
+MONO = "JetBrains Mono, ui-monospace, Consolas, Liberation Mono, monospace"
 
 # Coordinates refer to the 1344 × 756 source images.
 WALK_X = (294, 507, 719, 932)
@@ -218,14 +225,21 @@ def pixel_icon(name, x, y, color=TEXT, scale=3):
     )
 
 
+def mono_line(words, x, y, align="start"):
+    return (
+        f'<text x="{x}" y="{y}" fill="{MUTED}" font-family="{MONO}" font-size="12" '
+        f'font-weight="400" letter-spacing=".25" text-anchor="{align}">{escape(words)}</text>'
+    )
+
+
 def heading(text, title, subtitle=""):
-    height = 38
-    contents = panel(WIDTH, height, fill=BG)
-    contents += '<g class="blink">' + rect(16, 16, 6, 6, AMBER) + '</g>'
-    contents += text.line(title, 32, 26, HEADER)
+    height = 36
+    contents = rect(20, 15, 5, 5, AMBER)
+    contents += text.line(title, 36, 23, HEADER)
     if subtitle:
-        contents += text.line(subtitle, WIDTH - 16, 25, LABEL, AMBER, "right")
-    return svg(f"{title} {subtitle}".strip(), WIDTH, height, contents, STATUS_CSS)
+        contents += mono_line(subtitle, WIDTH - 20, 22, "end")
+    contents += rect(0, height - 5, WIDTH, 1, HAIRLINE)
+    return svg(f"{title} {subtitle}".strip(), WIDTH, height, contents)
 
 
 def primary_button(text, title, light=False):
@@ -233,94 +247,106 @@ def primary_button(text, title, light=False):
     contents = panel(CARD_WIDTH, height, border=BORDER if light else AMBER)
     if light:
         contents += pixel_icon("bulb", 17, 15, AMBER)
-        contents += '<g class="pulse">' + text.line("[ OFF ]", CARD_WIDTH - 16, 33, LABEL, AMBER, "right") + '</g>'
+        contents += '<g class="pulse">' + text.line("[ OFF ]", CARD_WIDTH - 16, 33, STATUS_SIZE, AMBER, "right") + '</g>'
     else:
         contents += '<g class="blink">' + pixel_icon("arrow", 19, 19, AMBER, scale=2) + '</g>'
     contents += text.line(title, 54, 34, HEADER)
     return svg(f"{title} [ OFF ]" if light else title, CARD_WIDTH, height, contents, STATUS_CSS)
 
 
-def card(text, width, icon, title, subtitle, tag=""):
-    height = 66
-    contents = panel(width, height)
-    contents += pixel_icon(icon, 17, 21, AMBER)
-    contents += text.line(title, 54, 29, HEADER)
-    contents += text.line(subtitle, 54, 50, LABEL)
+def card_contents(text, width, icon, title, subtitle, tag="", link=False):
+    label_x = CARD_PAD + ICON_SIZE + ICON_GAP
+    contents = panel(width, CARD_HEIGHT)
+    contents += pixel_icon(icon, CARD_PAD, (CARD_HEIGHT - ICON_SIZE) // 2, AMBER)
+    contents += text.line(title, label_x, 34, HEADER)
+    contents += mono_line(subtitle, label_x, 53)
     if tag:
-        contents += text.line(tag, width - 16, 38, LABEL, AMBER, "right")
-    else:
-        contents += pixel_icon("arrow", width - 32, 25, AMBER, scale=2)
-    return svg(f"{title} | {subtitle} {tag}".strip(), width, height, contents)
+        contents += text.line(tag, width - CARD_PAD, 42, STATUS_SIZE, AMBER, "right")
+    if link:
+        contents += pixel_icon("arrow", width - CARD_PAD - 16, 30, AMBER, scale=2)
+    return contents
+
+
+def project_card(text, width, icon, title, subtitle, tag="", top_gap=0):
+    contents = card_contents(text, width, icon, title, subtitle, tag, link=not tag)
+    if top_gap:
+        contents = f'<g transform="translate(0 {top_gap})">{contents}</g>'
+    return svg(f"{title} | {subtitle} {tag}".strip(), width, CARD_HEIGHT + top_gap, contents)
 
 
 def loadout(text):
     skills = (
-        ("eye", "COMPUTER VISION", "YOLOV8 HAZARD DETECTION"),
-        ("track", "OBJECT TRACKING", "OPENCV TRACKING & FACE"),
-        ("chart", "MODEL EVAL", "EDA, PRECISION/RECALL"),
-        ("shell", "LINUX & OPS", "ARCH, BASH, GIT"),
-        ("chip", "AI & ML CORE", "PYTHON, PYTORCH"),
-        ("game", "3D & GAME DEV", "OPENMESH, AMANAH"),
+        ("eye", "COMPUTER VISION", "YOLOv8 hazard detection"),
+        ("track", "OBJECT TRACKING", "OpenCV tracking · face"),
+        ("chart", "MODEL EVAL", "EDA · precision/recall"),
+        ("shell", "LINUX & OPS", "Arch · Bash · Git"),
+        ("chip", "AI & ML CORE", "Python · PyTorch"),
+        ("game", "3D & GAME DEV", "OpenMesh · Amanah"),
     )
-    height, gutter = 68, 14
-    contents = ""
+    gap = 10
+    edge = (WIDTH - 2 * CARD_WIDTH - gap) // 2
+    cards = []
     for index, (icon, title, subtitle) in enumerate(skills):
-        row, col = divmod(index, 3)
-        x, y = col * (THIRD_WIDTH + gutter), row * (height + gutter)
-        contents += panel(THIRD_WIDTH, height, x, y)
-        contents += pixel_icon(icon, x + 15, y + 12, AMBER)
-        contents += text.line(title, x + 51, y + 30, HEADER)
-        contents += text.line(subtitle, x + 15, y + 53, LABEL)
-    return svg("Loadout", WIDTH, height * 2 + gutter, contents)
+        row, col = divmod(index, 2)
+        x, y = edge + col * (CARD_WIDTH + gap), row * (CARD_HEIGHT + gap)
+        contents = card_contents(text, CARD_WIDTH, icon, title, subtitle)
+        cards.append(
+            f'<svg x="{x}" y="{y}" width="{CARD_WIDTH}" height="{CARD_HEIGHT}" '
+            f'viewBox="0 0 {CARD_WIDTH} {CARD_HEIGHT}">{contents}</svg>'
+        )
+    return svg("Loadout", WIDTH, CARD_HEIGHT * 3 + gap * 2, "\n".join(cards))
 
 
 def contact(text, label):
     height = 48
-    contents = panel(THIRD_WIDTH, height)
-    contents += text.line(label, THIRD_WIDTH / 2, 31, HEADER, TEXT, "center")
-    contents += pixel_icon("arrow", THIRD_WIDTH - 30, 16, AMBER, scale=2)
-    return svg(label, THIRD_WIDTH, height, contents)
+    contents = text.line(label, CARD_PAD, 30, HEADER)
+    contents += pixel_icon("arrow", CARD_WIDTH - CARD_PAD - 16, 16, AMBER, scale=2)
+    return svg(label, CARD_WIDTH, height, contents)
 
 
-def build():
+def build_gifs():
     with Image.open(REFS / "sprites_ref.png") as image:
         sheet = image.convert("RGB")
     with Image.open(REFS / "layout_ref.png") as image:
         layout = image.convert("RGB")
     with Image.open(REFS / "street.png") as image:
         street = image.convert("RGB")
+    return {"hero.gif": hero(street), "walkbar.gif": walkbar(sheet, layout)}
+
+
+def build_svgs():
     text = Lettering(REFS / "font.ttf")
     svgs = {
         "gutter": svg("", WIDTH, 1, ""),
+        "section-space": svg("", WIDTH, 28, ""),
         "btn-play": primary_button(text, "PLAY DUSKY STREET"),
         "btn-light": primary_button(text, "LIGHT_SWITCH", light=True),
-        "projects-heading": heading(text, "PROJECTS"),
-        "openmesh": card(text, CARD_WIDTH, "cube", "OPENMESH STUDIO", "3D MESH TOOLS"),
-        "hyades": card(text, CARD_WIDTH, "graph", "HYADES", "KNOWLEDGE GRAPH"),
-        "amanah": card(text, WIDTH, "lock", "AMANAH", "INDIE GAME // DEC 2026 - PRESENT", "[ PRIVATE ]"),
+        "projects-heading": heading(text, "PROJECTS", "[ CODE // GAME DEV ]"),
+        "openmesh": project_card(text, CARD_WIDTH, "cube", "OPENMESH STUDIO", "3D mesh tools"),
+        "hyades": project_card(text, CARD_WIDTH, "graph", "HYADES", "Knowledge graph"),
+        "amanah": project_card(text, WIDTH, "lock", "AMANAH", "Indie game · Dec 2026 – Present", "[ PRIVATE ]", top_gap=10),
         "loadout-heading": heading(text, "LOADOUT", "[ KAF INFOTECH // INDIE ]"),
         "loadout": loadout(text),
-        "links-heading": heading(text, "LINKS"),
+        "links-heading": heading(text, "LINKS", "[ EXTERNAL ]"),
         "link-github": contact(text, "GITHUB"),
         "link-linkedin": contact(text, "LINKEDIN"),
-        "link-play-game": contact(text, "PLAY GAME"),
     }
-    assets = {f"{name}.svg": source.encode("utf-8") for name, source in svgs.items()}
-    assets.update({"hero.gif": hero(street), "walkbar.gif": walkbar(sheet, layout)})
-    return assets
-
+    return {f"{name}.svg": source.encode("utf-8") for name, source in svgs.items()}
 
 
 def main():
-    assets = build()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--svg-only", action="store_true", help="Refresh SVGs without rewriting the GIFs.")
+    args = parser.parse_args()
+    assets = build_svgs()
+    if not args.svg_only:
+        assets.update(build_gifs())
     for name, source in assets.items():
         if len(source) >= LIMIT:
             raise ValueError(f"{name} is {len(source):,} bytes (limit {LIMIT:,})")
         if name.endswith(".svg"):
             root = ElementTree.fromstring(source)
-            if name.startswith("link-"):
-                width = THIRD_WIDTH
-            elif name.startswith("btn-") or name in ("openmesh.svg", "hyades.svg"):
+            if name.startswith(("btn-", "link-")) or name in ("openmesh.svg", "hyades.svg"):
                 width = CARD_WIDTH
             else:
                 width = WIDTH
