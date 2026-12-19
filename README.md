@@ -1,38 +1,21 @@
-<picture><img src="./assets/hero.gif" width="100%" alt="DUSKYWORKS // INDIE over a rainy alley with flickering lamps and a blinking CRT cursor"></picture><picture><img src="./assets/walkbar.gif" width="100%" alt="A walker and a calico cat pass a flickering streetlamp"></picture>
+<p>
+<picture><img src="./assets/hero.gif" width="100%" alt="DUSKYWORKS // INDIE. Rain falls over an alley with a flickering streetlamp and blinking CRT cursor."></picture>
+<picture><img src="./assets/walkbar.gif" width="100%" alt="A hooded walker and calico cat pass a flickering streetlamp."></picture>
+<a href="https://duskyworks.github.io"><img src="./assets/btn-play.svg" width="49%" alt="Play Dusky Street"></a><picture><img src="./assets/gutter.svg" width="2%" alt=""></picture><a href="https://duskyworks.github.io/#light"><img src="./assets/btn-light.svg" width="49%" alt="Light switch [Off]"></a>
+</p>
 
-<div align="right">
+<p>
+<picture><img src="./assets/projects-heading.svg" width="100%" alt="Projects"></picture>
+<a href="https://github.com/duskyworks/OpenMesh"><img src="./assets/openmesh.svg" width="49%" alt="OpenMesh Studio | 3D mesh tools"></a><picture><img src="./assets/gutter.svg" width="2%" alt=""></picture><a href="https://github.com/duskyworks/Hyades"><img src="./assets/hyades.svg" width="49%" alt="Hyades | Knowledge graph"></a>
+<picture><img src="./assets/amanah.svg" width="100%" alt="Amanah | Indie game // Dec 2026 - Present [Private]"></picture>
+</p>
 
-<details open>
-<summary><picture><img src="./assets/summary-alley.svg" width="96%" alt="Inspect alley [ Live ]"></picture></summary>
-<div align="right">
-<a href="https://github.com/duskyworks/OpenMesh"><img src="./assets/openmesh.svg" width="48%" alt="OpenMesh Studio | 3D mesh tools"></a><a href="https://github.com/duskyworks/Hyades"><img src="./assets/hyades.svg" width="48%" alt="Hyades | Knowledge graph"></a>
-</div>
-<details>
-<summary><picture><img src="./assets/summary-pet-cat.svg" width="96%" alt="Pet stray cat [ Locked ]"></picture></summary>
-<picture><img src="./assets/key-reward.svg" width="96%" alt="Key acquired. Check upstairs."></picture>
-</details>
-</details>
+<p>
+<picture><img src="./assets/loadout-heading.svg" width="100%" alt="Loadout [KAF Infotech // Indie]"></picture>
+<picture><img src="./assets/loadout.svg" width="100%" alt="Computer Vision | YOLOv8 hazard detection. Object Tracking | OpenCV tracking &amp; face. Model Eval | EDA, precision/recall. Linux &amp; Ops | Arch, Bash, Git. AI &amp; ML Core | Python, PyTorch. 3D &amp; Game Dev | OpenMesh, Amanah."></picture>
+</p>
 
-<details>
-<summary><picture><img src="./assets/summary-upstairs.svg" width="96%" alt="Upstairs door [ Private ]"></picture></summary>
-<picture><img src="./assets/amanah.svg" width="96%" alt="Amanah | Indie game development, Dec 2026 to present. Locked room with a devlog preview slot."></picture>
-</details>
-
-<details>
-<summary><picture><img src="./assets/summary-loadout.svg" width="96%" alt="Skill loadout [ KAF Infotech // Indie ]"></picture></summary>
-<picture><img src="./assets/loadout.svg" width="96%" alt="Computer Vision (YOLOv8 detection), Object Tracking (OpenCV tracking and face recognition), Model Eval (EDA, precision/recall), Linux and Automation (Arch, Bash, Git), 3D and Game Tooling (Python, PyTorch, Mesh)"></picture>
-<div align="right">
-<a href="https://github.com/duskyworks"><img src="./assets/link-github.svg" width="32%" alt="GitHub"></a><a href="https://www.linkedin.com/in/rehan-shaikh-68153a246"><img src="./assets/link-linkedin.svg" width="32%" alt="LinkedIn"></a><a href="https://github.com/duskyworks/catppuccin-mocha-mauve-rice-dotfiles"><img src="./assets/link-dotfiles.svg" width="32%" alt="Dotfiles"></a>
-</div>
-</details>
-
-<details>
-<summary><picture><img src="./assets/summary-light-switch.svg" width="96%" alt="Light switch [ Off ]"></picture></summary>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/light-switch-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/light-switch-light.svg">
-  <img src="./assets/light-switch-light.svg" width="96%" alt="Dark mode shows a pixel ash pile with my bad. Light mode says already bright enough.">
-</picture>
-</details>
-
-</div>
+<p>
+<picture><img src="./assets/links-heading.svg" width="100%" alt="Links"></picture>
+<a href="https://github.com/duskyworks"><img src="./assets/link-github.svg" width="32%" alt="GitHub"></a><picture><img src="./assets/gutter.svg" width="2%" alt=""></picture><a href="https://www.linkedin.com/in/rehan-shaikh-68153a246"><img src="./assets/link-linkedin.svg" width="32%" alt="LinkedIn"></a><picture><img src="./assets/gutter.svg" width="2%" alt=""></picture><a href="https://duskyworks.github.io"><img src="./assets/link-play-game.svg" width="32%" alt="Play Game"></a>
+</p>

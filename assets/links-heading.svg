@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="38" viewBox="0 0 1000 38" role="img">
+<title>LINKS</title>
+<style>
+.blink { animation: blink 1.25s steps(1) infinite; }
+.pulse { animation: pulse 2.8s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .blink, .pulse { animation: none; } }
+</style>
+<rect x="0.5" y="0.5" width="999" height="37" rx="4" fill="#13111c" stroke="#342e47"/><g class="blink"><rect x="16" y="16" width="6" height="6" rx="0" fill="#d99b52"/></g><path fill="#e4dfd5" d="M34.8 26V12H37.6V23.2H43.2V26ZM48.8 26V12H51.6V26ZM57.2 26V12H60V14.8H62.8V17.6H65.6V20.4H68.4V12H71.2V26H68.4V23.2H65.6V20.4H62.8V17.6H60V26ZM76.8 26V12H79.6V17.6H82.4V20.4H85.2V23.2H88V26H85.2V23.2H82.4V20.4H79.6V26ZM85.2 14.8V12H88V14.8ZM82.4 17.6V14.8H85.2V17.6ZM96.4 14.8V12H104.8V14.8ZM102 23.2V20.4H96.4V17.6H93.6V14.8H96.4V17.6H102V20.4H104.8V23.2ZM93.6 26V23.2H102V26Z"/>
+</svg>
